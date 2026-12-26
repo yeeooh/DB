@@ -1,0 +1,19 @@
+q2
+
+SELECT DISTINCT equipment_id
+FROM loans
+WHERE date_borrowed <= '2026-04-01'
+  AND (date_returned IS NULL OR date_returned > '2026-04-01');
+q1 
+
+SELECT Firstname
+FROM loans
+WHERE equipment_id = 'tablet01'
+  AND date_borrowed <= '2026-03-20'
+  AND (date_returned IS NULL OR date_returned > '2026-03-20');
+q3
+
+SELECT equipment_id, Firstname, due_date
+FROM loans
+WHERE due_date LIKE '2026-05-%'
+ORDER BY due_date;
