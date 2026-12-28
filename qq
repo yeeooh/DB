@@ -17,3 +17,23 @@ SELECT equipment_id, Firstname, due_date
 FROM loans
 WHERE due_date LIKE '2026-05-%'
 ORDER BY due_date;
+
+calculate due date
+SELECT
+loan_id,
+user_id,
+equipment_id,
+date_borrowed,
+DATE_ADD(date_borrowed, INTERVAL 2 MONTH) AS after_two_months
+FROM loans;
+
+or
+
+UPDATE loans
+SET due_date = DATE_ADD(date_borrowed, INTERVAL 2 MONTH);
+
+Drop
+ALTER TABLE loans
+DROP COLUMN column1,
+DROP COLUMN column2,
+DROP COLUMN column3;
